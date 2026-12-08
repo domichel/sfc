@@ -1,6 +1,6 @@
 AC_PREREQ(2.58)
-AC_INIT(src/main.C)
-AM_INIT_AUTOMAKE(sfc, 0.018)
+AC_INIT([sfc], [0.018],  [], [], [https://github.com/domichel/sfc])
+AM_INIT_AUTOMAKE([foreign subdir-objects])
 
 AC_CONFIG_SRCDIR([src/main.C])
 
@@ -12,7 +12,6 @@ AC_PROG_CC
 # Checks for libraries.
 
 # Checks for header files.
-AC_HEADER_STDC
 AC_CHECK_HEADERS([string.h])
 
 # Checks for typedefs, structures, and compiler characteristics.
@@ -31,4 +30,5 @@ fi
 LIBS="`fltk-config --ldflags` -lasound -lpthread"
 CXXFLAGS="`fltk-config --cxxflags` -O3"
 
-AC_OUTPUT(Makefile src/Makefile data/Makefile )
+AC_CONFIG_FILES(Makefile src/Makefile data/Makefile )
+AC_OUTPUT

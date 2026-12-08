@@ -1,0 +1,11 @@
+*~
+autom4te.cache/
+Makefile
+config.log
+config.status
+config.h
+*.o
+*.lo
+*.la
+.deps/
+.libs/

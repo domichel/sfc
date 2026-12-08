@@ -20,11 +20,11 @@ Dependencies (gentoo's package names):
 Installation:
 
 	Download the sources and run
-		autoreconf
+		./configure
 		make
 
-	You may want to pass some compilation FLAGS to make:
-		CFLAGS="-O2 -march=native" CXXFLAGS="${CFLAGS}" \
+	Optional, You may want to pass some compilation FLAGS to make:
+		CFLAGS="-O2 -march=native -pipe" CXXFLAGS="${CFLAGS}" \
 		LDFLAGS="-Wl,-O1 -Wl,--as-needed -Wl,-z,pack-relative-relocs" \
 		make
 

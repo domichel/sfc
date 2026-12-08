@@ -626,6 +626,8 @@ ac_subst_vars='am__EXEEXT_FALSE
 am__EXEEXT_TRUE
 LTLIBOBJS
 LIBOBJS
+FLTK_LIBS
+FLTK_CXXFLAGS
 FLTK_CONFIG
 am__fastdepCC_FALSE
 am__fastdepCC_TRUE
@@ -5630,8 +5632,10 @@ if test "$FLTK_CONFIG" = "no"; then
   as_fn_error $? "no fltk-config is found" "$LINENO" 5
 fi
 
-LIBS="`fltk-config --ldflags` -lasound -lpthread"
-CXXFLAGS="`fltk-config --cxxflags` -O3"
+FLTK_CXXFLAGS="`$FLTK_CONFIG --cxxflags`"
+FLTK_LIBS="`$FLTK_CONFIG --ldflags` -lasound -lpthread"
+
+
 
 ac_config_files="$ac_config_files Makefile src/Makefile data/Makefile"
 
@@ -6914,4 +6918,5 @@ if test -n "$ac_unrecognized_opts" && test "$enable_option_checking" != no; then
   { printf '%s\n' "$as_me:${as_lineno-$LINENO}: WARNING: unrecognized options: $ac_unrecognized_opts" >&5
 printf '%s\n' "$as_me: WARNING: unrecognized options: $ac_unrecognized_opts" >&2;}
 fi
+
 

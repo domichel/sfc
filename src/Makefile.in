@@ -100,10 +100,12 @@ CONFIG_CLEAN_FILES =
 CONFIG_CLEAN_VPATH_FILES =
 am__installdirs = "$(DESTDIR)$(bindir)"
 PROGRAMS = $(bin_PROGRAMS)
-am_sfc_OBJECTS = main.$(OBJEXT) sinte.$(OBJEXT) sfsFileIO.$(OBJEXT) \
-	sfsMidiIn.$(OBJEXT) sfsMidiOut.$(OBJEXT) SFSUI.$(OBJEXT)
+am_sfc_OBJECTS = sfc-main.$(OBJEXT) sfc-sinte.$(OBJEXT) \
+	sfc-sfsFileIO.$(OBJEXT) sfc-sfsMidiIn.$(OBJEXT) \
+	sfc-sfsMidiOut.$(OBJEXT) sfc-SFSUI.$(OBJEXT)
 sfc_OBJECTS = $(am_sfc_OBJECTS)
-sfc_LDADD = $(LDADD)
+am__DEPENDENCIES_1 =
+sfc_DEPENDENCIES = $(am__DEPENDENCIES_1)
 AM_V_P = $(am__v_P_@AM_V@)
 am__v_P_ = $(am__v_P_@AM_DEFAULT_V@)
 am__v_P_0 = false
@@ -119,11 +121,15 @@ am__v_at_1 =
 DEFAULT_INCLUDES = -I.@am__isrc@
 depcomp = $(SHELL) $(top_srcdir)/depcomp
 am__maybe_remake_depfiles = depfiles
-am__depfiles_remade = ./$(DEPDIR)/SFSUI.Po ./$(DEPDIR)/main.Po \
-	./$(DEPDIR)/sfsFileIO.Po ./$(DEPDIR)/sfsMidiIn.Po \
-	./$(DEPDIR)/sfsMidiOut.Po ./$(DEPDIR)/sinte.Po
+am__depfiles_remade = ./$(DEPDIR)/sfc-SFSUI.Po ./$(DEPDIR)/sfc-main.Po \
+	./$(DEPDIR)/sfc-sfsFileIO.Po ./$(DEPDIR)/sfc-sfsMidiIn.Po \
+	./$(DEPDIR)/sfc-sfsMidiOut.Po ./$(DEPDIR)/sfc-sinte.Po
 am__mv = mv -f
 AM_JOBSERVER_no =
+AM_V_lt = $(am__v_lt_@AM_V@)
+am__v_lt_ = $(am__v_lt_@AM_DEFAULT_V@)
+am__v_lt_0 = --silent
+am__v_lt_1 = 
 CXXCOMPILE = $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) \
 	$(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS)
 AM_V_CXX = $(am__v_CXX_@AM_V@)
@@ -203,6 +209,8 @@ ECHO_T = @ECHO_T@
 ETAGS = @ETAGS@
 EXEEXT = @EXEEXT@
 FLTK_CONFIG = @FLTK_CONFIG@
+FLTK_CXXFLAGS = @FLTK_CXXFLAGS@
+FLTK_LIBS = @FLTK_LIBS@
 INSTALL = @INSTALL@
 INSTALL_DATA = @INSTALL_DATA@
 INSTALL_PROGRAM = @INSTALL_PROGRAM@
@@ -284,6 +292,8 @@ sfc_SOURCES = main.C \
         SFSUI.h \
         SFSmi.h
 
+sfc_CPPFLAGS = $(FLTK_CXXFLAGS)
+sfc_LDADD = $(FLTK_LIBS)
 all: all-am
 
 .SUFFIXES:
@@ -370,12 +380,12 @@ mostlyclean-compile:
 distclean-compile:
 	-rm -f *.tab.c
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/SFSUI.Po@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/main.Po@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/sfsFileIO.Po@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/sfsMidiIn.Po@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/sfsMidiOut.Po@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/sinte.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/sfc-SFSUI.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/sfc-main.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/sfc-sfsFileIO.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/sfc-sfsMidiIn.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/sfc-sfsMidiOut.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/sfc-sinte.Po@am__quote@ # am--include-marker
 
 $(am__depfiles_remade):
 	@$(MKDIR_P) $(@D)
@@ -398,6 +408,90 @@ am--depfiles: $(am__depfiles_remade)
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_JOBSERVER)$(AM_V_CXX)source='$<' object='$@' libtool=no @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CXX@am__nodep@)$(CXXCOMPILE) -c -o $@ `$(CYGPATH_W) '$<'`
+
+sfc-main.o: main.C
+@am__fastdepCXX_TRUE@	$(AM_JOBSERVER)$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sfc-main.o -MD -MP -MF $(DEPDIR)/sfc-main.Tpo -c -o sfc-main.o `test -f 'main.C' || echo '$(srcdir)/'`main.C
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/sfc-main.Tpo $(DEPDIR)/sfc-main.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_JOBSERVER)$(AM_V_CXX)source='main.C' object='sfc-main.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sfc-main.o `test -f 'main.C' || echo '$(srcdir)/'`main.C
+
+sfc-main.obj: main.C
+@am__fastdepCXX_TRUE@	$(AM_JOBSERVER)$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sfc-main.obj -MD -MP -MF $(DEPDIR)/sfc-main.Tpo -c -o sfc-main.obj `if test -f 'main.C'; then $(CYGPATH_W) 'main.C'; else $(CYGPATH_W) '$(srcdir)/main.C'; fi`
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/sfc-main.Tpo $(DEPDIR)/sfc-main.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_JOBSERVER)$(AM_V_CXX)source='main.C' object='sfc-main.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sfc-main.obj `if test -f 'main.C'; then $(CYGPATH_W) 'main.C'; else $(CYGPATH_W) '$(srcdir)/main.C'; fi`
+
+sfc-sinte.o: sinte.C
+@am__fastdepCXX_TRUE@	$(AM_JOBSERVER)$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sfc-sinte.o -MD -MP -MF $(DEPDIR)/sfc-sinte.Tpo -c -o sfc-sinte.o `test -f 'sinte.C' || echo '$(srcdir)/'`sinte.C
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/sfc-sinte.Tpo $(DEPDIR)/sfc-sinte.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_JOBSERVER)$(AM_V_CXX)source='sinte.C' object='sfc-sinte.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sfc-sinte.o `test -f 'sinte.C' || echo '$(srcdir)/'`sinte.C
+
+sfc-sinte.obj: sinte.C
+@am__fastdepCXX_TRUE@	$(AM_JOBSERVER)$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sfc-sinte.obj -MD -MP -MF $(DEPDIR)/sfc-sinte.Tpo -c -o sfc-sinte.obj `if test -f 'sinte.C'; then $(CYGPATH_W) 'sinte.C'; else $(CYGPATH_W) '$(srcdir)/sinte.C'; fi`
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/sfc-sinte.Tpo $(DEPDIR)/sfc-sinte.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_JOBSERVER)$(AM_V_CXX)source='sinte.C' object='sfc-sinte.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sfc-sinte.obj `if test -f 'sinte.C'; then $(CYGPATH_W) 'sinte.C'; else $(CYGPATH_W) '$(srcdir)/sinte.C'; fi`
+
+sfc-sfsFileIO.o: sfsFileIO.C
+@am__fastdepCXX_TRUE@	$(AM_JOBSERVER)$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sfc-sfsFileIO.o -MD -MP -MF $(DEPDIR)/sfc-sfsFileIO.Tpo -c -o sfc-sfsFileIO.o `test -f 'sfsFileIO.C' || echo '$(srcdir)/'`sfsFileIO.C
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/sfc-sfsFileIO.Tpo $(DEPDIR)/sfc-sfsFileIO.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_JOBSERVER)$(AM_V_CXX)source='sfsFileIO.C' object='sfc-sfsFileIO.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sfc-sfsFileIO.o `test -f 'sfsFileIO.C' || echo '$(srcdir)/'`sfsFileIO.C
+
+sfc-sfsFileIO.obj: sfsFileIO.C
+@am__fastdepCXX_TRUE@	$(AM_JOBSERVER)$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sfc-sfsFileIO.obj -MD -MP -MF $(DEPDIR)/sfc-sfsFileIO.Tpo -c -o sfc-sfsFileIO.obj `if test -f 'sfsFileIO.C'; then $(CYGPATH_W) 'sfsFileIO.C'; else $(CYGPATH_W) '$(srcdir)/sfsFileIO.C'; fi`
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/sfc-sfsFileIO.Tpo $(DEPDIR)/sfc-sfsFileIO.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_JOBSERVER)$(AM_V_CXX)source='sfsFileIO.C' object='sfc-sfsFileIO.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sfc-sfsFileIO.obj `if test -f 'sfsFileIO.C'; then $(CYGPATH_W) 'sfsFileIO.C'; else $(CYGPATH_W) '$(srcdir)/sfsFileIO.C'; fi`
+
+sfc-sfsMidiIn.o: sfsMidiIn.C
+@am__fastdepCXX_TRUE@	$(AM_JOBSERVER)$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sfc-sfsMidiIn.o -MD -MP -MF $(DEPDIR)/sfc-sfsMidiIn.Tpo -c -o sfc-sfsMidiIn.o `test -f 'sfsMidiIn.C' || echo '$(srcdir)/'`sfsMidiIn.C
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/sfc-sfsMidiIn.Tpo $(DEPDIR)/sfc-sfsMidiIn.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_JOBSERVER)$(AM_V_CXX)source='sfsMidiIn.C' object='sfc-sfsMidiIn.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sfc-sfsMidiIn.o `test -f 'sfsMidiIn.C' || echo '$(srcdir)/'`sfsMidiIn.C
+
+sfc-sfsMidiIn.obj: sfsMidiIn.C
+@am__fastdepCXX_TRUE@	$(AM_JOBSERVER)$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sfc-sfsMidiIn.obj -MD -MP -MF $(DEPDIR)/sfc-sfsMidiIn.Tpo -c -o sfc-sfsMidiIn.obj `if test -f 'sfsMidiIn.C'; then $(CYGPATH_W) 'sfsMidiIn.C'; else $(CYGPATH_W) '$(srcdir)/sfsMidiIn.C'; fi`
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/sfc-sfsMidiIn.Tpo $(DEPDIR)/sfc-sfsMidiIn.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_JOBSERVER)$(AM_V_CXX)source='sfsMidiIn.C' object='sfc-sfsMidiIn.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sfc-sfsMidiIn.obj `if test -f 'sfsMidiIn.C'; then $(CYGPATH_W) 'sfsMidiIn.C'; else $(CYGPATH_W) '$(srcdir)/sfsMidiIn.C'; fi`
+
+sfc-sfsMidiOut.o: sfsMidiOut.C
+@am__fastdepCXX_TRUE@	$(AM_JOBSERVER)$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sfc-sfsMidiOut.o -MD -MP -MF $(DEPDIR)/sfc-sfsMidiOut.Tpo -c -o sfc-sfsMidiOut.o `test -f 'sfsMidiOut.C' || echo '$(srcdir)/'`sfsMidiOut.C
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/sfc-sfsMidiOut.Tpo $(DEPDIR)/sfc-sfsMidiOut.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_JOBSERVER)$(AM_V_CXX)source='sfsMidiOut.C' object='sfc-sfsMidiOut.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sfc-sfsMidiOut.o `test -f 'sfsMidiOut.C' || echo '$(srcdir)/'`sfsMidiOut.C
+
+sfc-sfsMidiOut.obj: sfsMidiOut.C
+@am__fastdepCXX_TRUE@	$(AM_JOBSERVER)$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sfc-sfsMidiOut.obj -MD -MP -MF $(DEPDIR)/sfc-sfsMidiOut.Tpo -c -o sfc-sfsMidiOut.obj `if test -f 'sfsMidiOut.C'; then $(CYGPATH_W) 'sfsMidiOut.C'; else $(CYGPATH_W) '$(srcdir)/sfsMidiOut.C'; fi`
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/sfc-sfsMidiOut.Tpo $(DEPDIR)/sfc-sfsMidiOut.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_JOBSERVER)$(AM_V_CXX)source='sfsMidiOut.C' object='sfc-sfsMidiOut.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sfc-sfsMidiOut.obj `if test -f 'sfsMidiOut.C'; then $(CYGPATH_W) 'sfsMidiOut.C'; else $(CYGPATH_W) '$(srcdir)/sfsMidiOut.C'; fi`
+
+sfc-SFSUI.o: SFSUI.cxx
+@am__fastdepCXX_TRUE@	$(AM_JOBSERVER)$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sfc-SFSUI.o -MD -MP -MF $(DEPDIR)/sfc-SFSUI.Tpo -c -o sfc-SFSUI.o `test -f 'SFSUI.cxx' || echo '$(srcdir)/'`SFSUI.cxx
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/sfc-SFSUI.Tpo $(DEPDIR)/sfc-SFSUI.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_JOBSERVER)$(AM_V_CXX)source='SFSUI.cxx' object='sfc-SFSUI.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sfc-SFSUI.o `test -f 'SFSUI.cxx' || echo '$(srcdir)/'`SFSUI.cxx
+
+sfc-SFSUI.obj: SFSUI.cxx
+@am__fastdepCXX_TRUE@	$(AM_JOBSERVER)$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sfc-SFSUI.obj -MD -MP -MF $(DEPDIR)/sfc-SFSUI.Tpo -c -o sfc-SFSUI.obj `if test -f 'SFSUI.cxx'; then $(CYGPATH_W) 'SFSUI.cxx'; else $(CYGPATH_W) '$(srcdir)/SFSUI.cxx'; fi`
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/sfc-SFSUI.Tpo $(DEPDIR)/sfc-SFSUI.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_JOBSERVER)$(AM_V_CXX)source='SFSUI.cxx' object='sfc-SFSUI.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(sfc_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sfc-SFSUI.obj `if test -f 'SFSUI.cxx'; then $(CYGPATH_W) 'SFSUI.cxx'; else $(CYGPATH_W) '$(srcdir)/SFSUI.cxx'; fi`
 
 .cxx.o:
 @am__fastdepCXX_TRUE@	$(AM_JOBSERVER)$(AM_V_CXX)depbase=`echo $@ | sed 's|[^/]*$$|$(DEPDIR)/&|;s|\.o$$||'`;\
@@ -581,12 +675,12 @@ clean: clean-am
 clean-am: clean-binPROGRAMS clean-generic mostlyclean-am
 
 distclean: distclean-am
-	-rm -f ./$(DEPDIR)/SFSUI.Po
-	-rm -f ./$(DEPDIR)/main.Po
-	-rm -f ./$(DEPDIR)/sfsFileIO.Po
-	-rm -f ./$(DEPDIR)/sfsMidiIn.Po
-	-rm -f ./$(DEPDIR)/sfsMidiOut.Po
-	-rm -f ./$(DEPDIR)/sinte.Po
+	-rm -f ./$(DEPDIR)/sfc-SFSUI.Po
+	-rm -f ./$(DEPDIR)/sfc-main.Po
+	-rm -f ./$(DEPDIR)/sfc-sfsFileIO.Po
+	-rm -f ./$(DEPDIR)/sfc-sfsMidiIn.Po
+	-rm -f ./$(DEPDIR)/sfc-sfsMidiOut.Po
+	-rm -f ./$(DEPDIR)/sfc-sinte.Po
 	-rm -f Makefile
 distclean-am: clean-am distclean-compile distclean-generic \
 	distclean-tags
@@ -632,12 +726,12 @@ install-ps-am:
 installcheck-am:
 
 maintainer-clean: maintainer-clean-am
-	-rm -f ./$(DEPDIR)/SFSUI.Po
-	-rm -f ./$(DEPDIR)/main.Po
-	-rm -f ./$(DEPDIR)/sfsFileIO.Po
-	-rm -f ./$(DEPDIR)/sfsMidiIn.Po
-	-rm -f ./$(DEPDIR)/sfsMidiOut.Po
-	-rm -f ./$(DEPDIR)/sinte.Po
+	-rm -f ./$(DEPDIR)/sfc-SFSUI.Po
+	-rm -f ./$(DEPDIR)/sfc-main.Po
+	-rm -f ./$(DEPDIR)/sfc-sfsFileIO.Po
+	-rm -f ./$(DEPDIR)/sfc-sfsMidiIn.Po
+	-rm -f ./$(DEPDIR)/sfc-sfsMidiOut.Po
+	-rm -f ./$(DEPDIR)/sfc-sinte.Po
 	-rm -f Makefile
 maintainer-clean-am: distclean-am maintainer-clean-generic
 

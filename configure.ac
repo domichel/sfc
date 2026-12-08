@@ -27,8 +27,10 @@ if test "$FLTK_CONFIG" = "no"; then
   AC_MSG_ERROR(no fltk-config is found)
 fi
 
-LIBS="`fltk-config --ldflags` -lasound -lpthread"
-CXXFLAGS="`fltk-config --cxxflags` -O3"
+FLTK_CXXFLAGS="`$FLTK_CONFIG --cxxflags`"
+FLTK_LIBS="`$FLTK_CONFIG --ldflags` -lasound -lpthread"
+AC_SUBST([FLTK_CXXFLAGS])
+AC_SUBST([FLTK_LIBS])
 
 AC_CONFIG_FILES(Makefile src/Makefile data/Makefile )
 AC_OUTPUT

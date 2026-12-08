@@ -9,3 +9,5 @@ sfc_SOURCES = main.C \
         SFSUI.cxx \
         SFSUI.h \
         SFSmi.h
+sfc_CPPFLAGS = $(FLTK_CXXFLAGS)
+sfc_LDADD = $(FLTK_LIBS)

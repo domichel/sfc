@@ -15,11 +15,12 @@ Dependencies (gentoo's package names):
 	dev-buils/autoconf
 
 Installation:
+
 	Download the sources and run
 		autoreconf
 		make
 
-	Xou may want to pass some CFLAGS to make:
+	You may want to pass some compilation FLAGS to make:
 		CFLAGS="-O2 -march=native" CXXFLAGS="${CFLAGS}" \
 		LDFLAGS="-Wl,-O1 -Wl,--as-needed -Wl,-z,pack-relative-relocs" \
 		make

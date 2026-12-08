@@ -21,7 +21,7 @@ DEPEND="
 "
 RDEPEND="${DEPEND}"
 
-DOCS=( AUTHORS ChangeLog NEWS README R£ADME.md TODO )
+DOCS=( AUTHORS ChangeLog NEWS README README.md TODO )
 
 src_prepare() {
 	default
@@ -29,27 +29,4 @@ src_prepare() {
 	# Corrige l'oubli de version "0.18" dans la barre de titre de la fenêtre
 	find . -maxdepth 3 -type f \
 		-exec sed -i 's/v0.018/v0.09999/g' {} + || die
-#	eautoreconf
-}
-
-#src_compile() {
-#	emake \
-#	CXX="$(tc-getCXX)" \
-#	CFLAGS="${CFLAGS}" CXXFLAGS="${CXXFLAGS} $(fltk-config --cxxflags)" \
-#	LDFLAGS="${LDFLAGS}"
-#}
-
-src_install() {
-	# Si le Makefile supporte DESTDIR et PREFIX=/usr, sinon fallback manuel
-	if grep -q "DESTDIR" Makefile src/Makefile 2>/dev/null; then
-		emake DESTDIR="${D}" PREFIX="/usr" install
-	else
-		dobin sfc
-	fi
-
-	# Installe uniquement les fichiers de documentation existants
-	local doc
-	for doc in "${DOCS[@]}"; do
-		[[ -f "${doc}" ]] && dodoc "${doc}"
-	done
 }

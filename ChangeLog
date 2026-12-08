@@ -1,0 +1,100 @@
+soundfontcombi ChangeLog
+
+
+== v0.018(09/07/2010) ==
+---------------------------------------------------------------------------
+
+- Fix pthread libs link
+
+
+
+
+== v0.017 (19/12/2009) ==
+---------------------------------------------------------------------------
+- Fix Exit procedure.
+- Improved widgets for resize window.
+- Clean code.
+- Changed Omni On/Poly for Omni Off/Poly mode.
+- Disabled the routing Program Change.
+
+
+
+
+== v0.016 (07/04/2004) ==
+----------------------------------------------------------------------------
+- Route MIDI program change if it's not the own channel
+- Added MIDI Channel for own programs 
+- Updated README with ld10k1 (Package for obtain Chorus and Reverberation effects
+  in a emu10k1 device)
+- Fixed bug in command line.
+- Added GPL headers in source.
+- Improved Bank Change MIDI message
+- Fixed bug in BankLSB
+- Off sends note off for all notes in channel/output section. 
+- Split code in parts for future development.
+- Fixed bug in control messages
+- Fixed bug in auto-connect, now connect into the specified port.
+- Reduced the amount of memory needed.
+- Send MIDI data of actual program each time you activate a section.
+
+
+
+
+== v0.015 (14/01/2004) ==
+----------------------------------------------------------------------------
+- Fixed Major bug in Menu Settings (sorry).
+- Improved Menus.
+- Updated README. 
+
+
+
+
+== v0.014 (09/01/2004) ==
+----------------------------------------------------------------------------
+- Small changes in look.
+- Refresh optimized
+- Reduced the amount of memory usage
+- Added more sounds to the Default Bank.
+- Solved bug in variable types.
+- Load Program 1 at start if no -l command line specified.
+- Optimized code to fix format strings. 
+- Main window resizeable.
+- Improved graphic speed.
+- Removed warning in compilation.
+
+
+
+
+== v0.0013 (17/12/2003) ==
+----------------------------------------------------------------------------
+- Load bank by configuration settings.
+- Improved window settings.
+- Small bug fixes.
+- Solved bug changing programs.
+- Added ability to change programs in main window.
+- Solved bug in help command line.
+- Load GMPresetList.txt by default.
+- Removed graphic thread solving CPU time bug.
+- Use GNU/Autotools scripts.
+
+
+
+
+== v0.0012 (27/07/2003) ==
+-----------------------------------------------------------------------------
+- Due the changes made in v.0012 you need to REWRITE your configuration.
+- Added 1 Midi Inputs and 4 Midi Outputs.
+- Added 2 small utilities for convert Combis and Banks to this new version.
+- Added new command line functions
+- Now SountFontCombi recognizes program change. (1-44) 
+- Solved bug in bank window, now display the names correctly when you load a
+  new bank.(sorry for that). 
+- Solved command line segfault when load configuration file.
+- Solved other minors bugs.
+
+
+
+== v0.0007 (24/04/2003) ==
+------------------------------------------------------------------------------
+
+- First Release.

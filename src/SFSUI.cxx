@@ -2758,7 +2758,7 @@ void SFSUI::cb_Browse(Fl_Button* o, void* v) {
 }
 
 Fl_Double_Window* SFSUI::make_window() {
-  { SFSwindow = new Fl_Double_Window(985, 765, gettext("SoundFontCombi v0.018}"));
+  { SFSwindow = new Fl_Double_Window(985, 765, gettext("SoundFontCombi v0.018"));
     SFSwindow->color((Fl_Color)FL_LIGHT1);
     SFSwindow->callback((Fl_Callback*)cb_SFSwindow, (void*)(this));
     SFSwindow->align(FL_ALIGN_TOP|FL_ALIGN_INSIDE);

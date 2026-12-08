@@ -9,9 +9,20 @@ The initial import is made from this slackbuild: https://slackbuilds.org/reposit
 The original home page: https://web.archive.org/web/20090924081248/personal.telefonica.terra.es/web/soudfontcombi/soundfontcombi.html
 The original only one author is Josep Andreu, Nick   : Holborn
 
-Dependencies:
+Dependencies (gentoo's package names):
 	media-libs/alsa-lib
 	x11-libs/fltk:1=
+	dev-buils/autoconf
 
 Installation:
-  
+	Download the sources and run
+		autoreconf
+		make
+
+	Xou may want to pass some CFLAGS to make:
+		CFLAGS="-O2 -march=native" CXXFLAGS="${CFLAGS}" \
+		LDFLAGS="-Wl,-O1 -Wl,--as-needed -Wl,-z,pack-relative-relocs" \
+		make
+
+	On gentoo, you may use the ebuilds from the gentoo directory.
+	0.018 will install sfc from the slack archive and 9999 from thie repository.

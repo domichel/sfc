@@ -3,7 +3,8 @@
 
 EAPI=8
 
-inherit autotools git-r3 toolchain-funcs
+inherit git-r3
+# autotools toolchain-funcs
 
 DESCRIPTION="SoundFontCombi - MIDI router to mix and split sounds across devices"
 HOMEPAGE="https://slackbuilds.org/repository/15.0/audio/sfc/"
@@ -20,7 +21,7 @@ DEPEND="
 "
 RDEPEND="${DEPEND}"
 
-DOCS=( AUTHORS ChangeLog NEWS README TODO )
+DOCS=( AUTHORS ChangeLog NEWS README R£ADME.md TODO )
 
 src_prepare() {
 	default
@@ -28,15 +29,15 @@ src_prepare() {
 	# Corrige l'oubli de version "0.18" dans la barre de titre de la fenêtre
 	find . -maxdepth 3 -type f \
 		-exec sed -i 's/v0.018/v0.09999/g' {} + || die
-	eautoreconf
+#	eautoreconf
 }
 
-src_compile() {
-	emake \
-	CXX="$(tc-getCXX)" \
-	CFLAGS="${CFLAGS}" CXXFLAGS="${CXXFLAGS} $(fltk-config --cxxflags)" \
-	LDFLAGS="${LDFLAGS}"
-}
+#src_compile() {
+#	emake \
+#	CXX="$(tc-getCXX)" \
+#	CFLAGS="${CFLAGS}" CXXFLAGS="${CXXFLAGS} $(fltk-config --cxxflags)" \
+#	LDFLAGS="${LDFLAGS}"
+#}
 
 src_install() {
 	# Si le Makefile supporte DESTDIR et PREFIX=/usr, sinon fallback manuel

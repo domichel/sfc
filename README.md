@@ -6,7 +6,9 @@ The connections with your devices are automated. You can load/save your
 or by the user interface.
 
 The initial import is made from this slackbuild: https://slackbuilds.org/repository/14.1/audio/sfc/
+
 The original home page: https://web.archive.org/web/20090924081248/personal.telefonica.terra.es/web/soudfontcombi/soundfontcombi.html
+
 The original only one author is Josep Andreu, Nick   : Holborn
 
 Dependencies (gentoo's package names):
@@ -28,3 +30,4 @@ Installation:
 
 	On gentoo, you may use the ebuilds from the gentoo directory.
 	0.018 will install sfc from the slack archive and 9999 from thie repository.
+	They honor the system  *FLAGS and pass 'pkgcheck scan'.

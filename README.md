@@ -16,7 +16,7 @@ The original only one author is Josep Andreu, Nick   : Holborn
 ### From a Git clone (requires `autoconf` and `automake`)
 
 ```bash
-git clone https://github.com<your-username>/sfc.git
+git clone https://github.com/domichel/sfc.git
 cd sfc
 autoreconf -fi
 ./configure --prefix=/usr/local

@@ -1,3 +1,16 @@
-Velocity Reponse for each MIDI IN. 
+Velocity Reponse for each MIDI IN.
 Velocity curve for each sound.
 
+New on github:
+
+For v.0.019
+    Fix the version strings.
+    Add dessktop + icon files.
+
+For v.0.020
+    Fix the EWMH properties.
+
+Next
+     Fix the warnings.
+     How knows?
+     Suggestions and help are very welcome.

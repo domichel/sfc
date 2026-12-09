@@ -17,17 +17,30 @@ Dependencies (gentoo's package names):
 	x11-libs/fltk:1=
 	dev-buils/autoconf
 
-Installation:
+## Installation
 
-	Download the sources and run
-		./configure
-		make
+### From a Git clone (requires `autoconf` and `automake`)
 
-	Optional, You may want to pass some compilation FLAGS to make:
-		CFLAGS="-O2 -march=native -pipe" CXXFLAGS="${CFLAGS}" \
-		LDFLAGS="-Wl,-O1 -Wl,--as-needed -Wl,-z,pack-relative-relocs" \
-		make
+```bash
+git clone https://github.com<your-username>/sfc.git
+cd sfc
+autoreconf -fi
+./configure --prefix=/usr/local
+make
+sudo make install
+```
 
-	On gentoo, you may use the ebuilds from the gentoo directory.
-	0.018 will install sfc from the slack archive and 9999 from thie repository.
-	They honor the system  *FLAGS and pass 'pkgcheck scan'.
+### From a release tarball (if `configure` is pre-generated)
+
+```bash
+tar -xvf sfc-0.019.tar.gz
+cd sfc-0.019
+./configure --prefix=/usr/local
+make
+sudo make install
+```
+
+### Dependencies
+* **ALSA** development libraries (`libasound2-dev` / `alsa-lib-devel`)
+* **FLTK** development libraries (`libfltk1.3-dev` or `libfltk1.4-dev` / `fltk-devel`)
+* Standard build tools (`gcc`/`g++`, `make`, `autoconf`, `automake`)

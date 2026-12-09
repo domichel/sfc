@@ -11,12 +11,6 @@ The original home page: https://web.archive.org/web/20090924081248/personal.tele
 
 The original only one author is Josep Andreu, Nick   : Holborn
 
-Dependencies (gentoo's package names):
-
-	media-libs/alsa-lib
-	x11-libs/fltk:1=
-	dev-buils/autoconf
-
 ## Installation
 
 ### From a Git clone (requires `autoconf` and `automake`)

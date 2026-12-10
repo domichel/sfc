@@ -21,8 +21,6 @@ DEPEND="
 "
 RDEPEND="${DEPEND}"
 
-DOCS=( AUTHORS ChangeLog NEWS README README.md TODO )
-
 src_prepare() {
 	default
 	# Set the version to "0.09999" in window titlebar and help text.

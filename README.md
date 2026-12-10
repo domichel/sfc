@@ -41,3 +41,13 @@ sudo make install
 * **ALSA** development libraries (`libasound2-dev` / `alsa-lib-devel`)
 * **FLTK** development libraries (`libfltk1.3-dev` or `libfltk1.4-dev` / `fltk-devel`)
 * Standard build tools (`gcc`/`g++`, `make`, `autoconf`, `automake`)
+
+### Gentoo
+
+Two ebuilds are provided in the `gentoo/` directory:
+  - `sfc-0.018.ebuild`: last original stable release
+  - `sfc-9999.ebuild`: live ebuild from Git
+
+## More information
+
+Consult the wiki: https://github.com/domichel/sfc/wiki/About-SoundFontCombi

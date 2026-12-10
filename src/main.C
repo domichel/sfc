@@ -59,7 +59,7 @@ int main (int argc, char *argv[])
 
 
   fprintf (stderr,
-	   "SoundFontCombi v0.018 - Copyright (c) 2003-2004 Josep Andreu (Holborn)\n");
+	   "SoundFontCombi v0.019 - Copyright (c) 2003 Josep Andreu (Holborn) 2026 Dominique Michel (domichel)\n");
   if (argc == 1)
     fprintf (stderr, "Try 'sfc --help' for command-line options.\n");
 

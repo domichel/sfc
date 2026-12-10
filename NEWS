@@ -1,0 +1,12 @@
+Version 0.019
+=============
+
+  * Modernized the Autotools build system:
+    - configure.in renamed to configure.ac
+    - AC_INIT, AM_INIT_AUTOMAKE, AC_OUTPUT updated to modern forms
+    - AC_HEADER_STDC removed (obsolete)
+  * FLTK detection now done in configure.ac via fltk-config,
+    respecting user CXXFLAGS and LDFLAGS
+  * Updated version string and copyright in --help output
+  * Added Gentoo ebuilds (in gentoo/ directory)
+  * Various build system cleanups

@@ -30,7 +30,7 @@ sudo make install
 ### From a release tarball (if `configure` is pre-generated)
 
 ```bash
-tar -xvf sfc-0.019.tar.gz
+tar -xvf sfc-0.020.tar.gz
 cd sfc-0.019
 ./configure --prefix=/usr/local
 make

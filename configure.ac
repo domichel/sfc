@@ -1,5 +1,5 @@
 AC_PREREQ(2.58)
-AC_INIT([sfc], [0.018],  [], [], [https://github.com/domichel/sfc])
+AC_INIT([sfc], [0.019],  [], [], [https://github.com/domichel/sfc])
 AM_INIT_AUTOMAKE([foreign subdir-objects])
 
 AC_CONFIG_SRCDIR([src/main.C])

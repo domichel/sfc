@@ -1,3 +1,10 @@
+Version 0.020
+=============
+
+  * Bug fix release:
+    - Fux DOC for use with both make install and make distcheck
+    - ebuilds: fix accordingly and cleanup
+
 Version 0.019
 =============
 

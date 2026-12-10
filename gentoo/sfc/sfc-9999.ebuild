@@ -3,8 +3,8 @@
 
 EAPI=8
 
-inherit git-r3
-# autotools toolchain-funcs
+inherit autotools git-r3
+# toolchain-funcs
 
 DESCRIPTION="SoundFontCombi - MIDI router to mix and split sounds across devices"
 HOMEPAGE="https://slackbuilds.org/repository/15.0/audio/sfc/"
@@ -25,8 +25,8 @@ DOCS=( AUTHORS ChangeLog NEWS README README.md TODO )
 
 src_prepare() {
 	default
-
-	# Corrige l'oubli de version "0.18" dans la barre de titre de la fenêtre
-	find . -maxdepth 3 -type f \
-		-exec sed -i 's/v0.018/v0.09999/g' {} + || die
+	# Set the version to "0.09999" in window titlebar and help text.
+	sed -i 's/SoundFontCombi v0\.019/SoundFontCombi v0.09999/' src/SFSUI.cxx || die "sed window titlebar failed"
+	sed -i 's/SoundFontCombi v0\.019/SoundFontCombi v0.09999/' src/main.C || die "sed help failed"
+	eautoreconf
 }

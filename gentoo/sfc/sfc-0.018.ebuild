@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit autotools toolchain-funcs
+inherit toolchain-funcs
 
 DESCRIPTION="SoundFontCombi - MIDI router to mix and split sounds across devices"
 HOMEPAGE="https://slackbuilds.org/repository/15.0/audio/sfc/"
@@ -25,11 +25,9 @@ DOCS=( AUTHORS ChangeLog NEWS README TODO )
 
 src_prepare() {
 	default
-
-	# Corrige l'oubli de version "0.17" dans la barre de titre de la fenêtre
-	find . -maxdepth 3 -type f \
-		-exec sed -i 's/v0.017/v0.018/g' {} + || die
-	eautoreconf
+	# Fix the forgottrn version "0.17" to "0.018".
+	sed -i 's/SoundFontCombi v0\.017/SoundFontCombi v0.18/' src/SFSUI.cxx || die "sed window titlebar failed"
+	sed -i 's/SoundFontCombi v0\.017/SoundFontCombi v0.18/' src/main.C || die "sed help failed"
 }
 
 src_compile() {
@@ -40,14 +38,14 @@ src_compile() {
 }
 
 src_install() {
-	# Si le Makefile supporte DESTDIR et PREFIX=/usr, sinon fallback manuel
+	# If Makefile supporte DESTDIR and PREFIX=/usr, else fallback manual
 	if grep -q "DESTDIR" Makefile src/Makefile 2>/dev/null; then
 		emake DESTDIR="${D}" PREFIX="/usr" install
 	else
 		dobin sfc
 	fi
 
-	# Installe uniquement les fichiers de documentation existants
+	# Install only existing documentation files
 	local doc
 	for doc in "${DOCS[@]}"; do
 		[[ -f "${doc}" ]] && dodoc "${doc}"
